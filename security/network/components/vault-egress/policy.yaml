@@ -13,6 +13,8 @@ spec:
         - ipBlock:
             cidr: 10.96.0.1/32
         - ipBlock:
+            cidr: 192.168.20.1/32
+        - ipBlock:
             cidr: 10.233.64.0/18
       ports:
         - protocol: TCP
