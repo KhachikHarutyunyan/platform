@@ -8,3 +8,4 @@ components:
   - ../../components/loki-egress
   - ../../components/grafana-ingress
   - ../../components/fluent-bit-egress
+  - ../../components/prometheus-egress
