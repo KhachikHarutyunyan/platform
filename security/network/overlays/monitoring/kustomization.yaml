@@ -9,3 +9,4 @@ components:
   - ../../components/grafana-ingress
   - ../../components/fluent-bit-egress
   - ../../components/prometheus-egress
+  - ../../components/prometheus-scrape-egress
