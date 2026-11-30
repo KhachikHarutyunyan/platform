@@ -82,3 +82,7 @@ lokiCanary:
 # --- Disable Helm tests (Enable in prod) ---
 test:
   enabled: false
+
+memberlist:
+  service:
+    publishNotReadyAddresses: true
