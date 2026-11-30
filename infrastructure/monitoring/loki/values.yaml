@@ -1,3 +1,7 @@
+global:
+  dnsService: coredns
+  dnsNamespace: kube-system
+
 # --- Deploy mode ---
 deploymentMode: Monolithic
 singleBinary:
