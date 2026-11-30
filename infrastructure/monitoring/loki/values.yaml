@@ -15,10 +15,10 @@ singleBinary:
   resources:
     requests:
       cpu: 100m
-      memory: 256Mi
-    limits:
-      cpu: 500m
       memory: 512Mi
+    limits:
+      cpu: 1
+      memory: 1Gi
 
 # --- SimpleScalable ---
 read:
@@ -63,7 +63,7 @@ loki:
   compactor:
     retention_enabled: true
     retention_delete_delay: 2h
-    retention_delete_worker_count: 150
+    retention_delete_worker_count: 10
     working_directory: /var/loki/compacter
     delete_request_store: filesystem
 
