@@ -59,7 +59,7 @@ webhook:
       drop: ["ALL"]
     readOnlyRootFilesystem: true
   networkPolicy:
-    enabled: true
+    enabled: false
     ingress:
       - from:
           - namespaceSelector: {}
