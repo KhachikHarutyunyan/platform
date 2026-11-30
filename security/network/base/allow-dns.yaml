@@ -8,6 +8,8 @@ spec:
     - Egress
   egress:
     - to:
+        - ipBlock:
+            cidr: 169.254.25.10/32 # nodelocaldns kubespray
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: kube-system
