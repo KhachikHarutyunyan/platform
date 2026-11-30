@@ -65,6 +65,8 @@ webhook:
           - namespaceSelector: {}
           - ipBlock:
               cidr: 192.168.20.0/24
+          - ipBlock: # kubespray range
+              cidr: 10.233.64.0/24
           - ipBlock: # ip range for kind
               cidr: 172.18.0.0/24
         ports:
