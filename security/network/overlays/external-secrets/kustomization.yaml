@@ -6,3 +6,4 @@ resources:
 components:
   - ../../components/external-secrets-egress
   - ../../components/external-secrets-webhook-ingress
+  - ../../components/apiserver-egress
