@@ -7,7 +7,10 @@ components:
   - ../../components/loki-ingress
   - ../../components/loki-egress
   - ../../components/grafana-ingress
+  - ../../components/grafana-egress
   - ../../components/fluent-bit-egress
   - ../../components/prometheus-egress
   - ../../components/prometheus-scrape-egress
+  - ../../components/prometheus-same-namespace
+  - ../../components/prometheus-ingress
   - ../../components/alertmanager-ingress
