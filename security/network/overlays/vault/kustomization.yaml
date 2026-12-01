@@ -6,3 +6,4 @@ resources:
 components:
   - ../../components/vault-ingress
   - ../../components/vault-egress
+  - ../../components/apiserver-egress
