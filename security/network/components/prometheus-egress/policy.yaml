@@ -9,13 +9,13 @@ spec:
   egress:
     - to:
         - ipBlock:
-            cidr: 192.168.20.0/18
+            cidr: 192.168.20.0/24
       ports:
         - protocol: TCP
           port: 10249
     - to:
         - ipBlock:
-            cidr: 192.168.20.0/18
+            cidr: 192.168.20.0/24
       ports:
         - protocol: TCP
           port: 10250
