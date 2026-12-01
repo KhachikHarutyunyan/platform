@@ -9,10 +9,16 @@ spec:
   egress:
     - to:
         - ipBlock:
-            cidr: 192.168.20.0/24
+            cidr: 10.233.64.0/18
       ports:
         - protocol: TCP
-          port: 6443
+          port: 10249
+    - to:
+        - ipBlock:
+            cidr: 10.233.64.0/18
+      ports:
+        - protocol: TCP
+          port: 10250
     - to:
         - podSelector:
             matchLabels:
@@ -20,3 +26,10 @@ spec:
       ports:
         - protocol: TCP
           port: 9093
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: grafana
+      ports:
+        - protocol: TCP
+          port: 3000
