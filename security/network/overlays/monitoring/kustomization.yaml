@@ -14,3 +14,4 @@ components:
   - ../../components/prometheus-same-namespace
   - ../../components/prometheus-ingress
   - ../../components/alertmanager-ingress
+  - ../../components/apiserver-egress
