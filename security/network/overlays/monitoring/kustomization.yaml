@@ -4,7 +4,7 @@ namespace: monitoring
 resources:
   - ../../base
 components:
-  # - ../../components/apiserver-egress
+  - ../../components/apiserver-egress
   - ../../components/loki-ingress
   - ../../components/loki-egress
   - ../../components/grafana-ingress
