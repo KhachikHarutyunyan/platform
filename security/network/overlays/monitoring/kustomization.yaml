@@ -4,6 +4,7 @@ namespace: monitoring
 resources:
   - ../../base
 components:
+  - ../../components/apiserver-egress
   - ../../components/loki-ingress
   - ../../components/loki-egress
   - ../../components/grafana-ingress
@@ -14,4 +15,3 @@ components:
   - ../../components/prometheus-same-namespace
   - ../../components/prometheus-ingress
   - ../../components/alertmanager-ingress
-  - ../../components/apiserver-egress
