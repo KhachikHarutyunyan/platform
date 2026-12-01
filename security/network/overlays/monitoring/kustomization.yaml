@@ -10,3 +10,4 @@ components:
   - ../../components/fluent-bit-egress
   - ../../components/prometheus-egress
   - ../../components/prometheus-scrape-egress
+  - ../../components/alertmanager-ingress
