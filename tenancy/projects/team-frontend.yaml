@@ -2,7 +2,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
   name: team-frontend
-  namesapce: argocd
+  namespace: argocd
 spec:
   description: "Frontend team Applications"
   sourceRepos:
