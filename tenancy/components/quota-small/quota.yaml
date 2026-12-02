@@ -9,6 +9,6 @@ spec:
     requests.storage: "20Gi"
     limits.cpu: "2"
     limits.memory: "4Gi"
-    persistentvolumeclaim: "5"
+    persistentvolumeclaims: "5"
     services.loadbalancers: "0"
     count/pods: "30"
