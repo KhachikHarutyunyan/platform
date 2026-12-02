@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: team-frontend
+  namesapce: argocd
+spec:
+  description: "Frontend team Applications"
+  sourceRepos:
+    - "https://github.com/KhachikHarutyunyan/taskapp-frontend.git"
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: frontend
+  namespaceResourceBlacklist:
+    - { group: "", kind: ResourceQuota }
+    - { group: "", kind: LimitRange }
+    - { group: networking.k8s.io, kind: NetworkPolicy }
+    - { group: rbac.authorization.k8s.io, kind: Role }
+    - { group: rbac.authorization.k8s.io, kind: RoleBinding }
+  roles:
+    - name: developer
+      description: "View and sync team applications"
+      policies:
+        - p, proj:team-frontend:developer, applications, get, team-frontend/*, allow
+        - p, proj:team-frontend:developer, applications, sync, team-frontend/*, allow
+      groups:
+        - team-frontend

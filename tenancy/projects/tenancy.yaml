@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: tenancy
+  namespace: argocd
+spec:
+  description: "Tenancy: namespace, quotas, limits, RBAC, network policies"
+  sourceRepos:
+    - "https://github.com/KhachikHarutyunyan/platform.git"
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: "*"
+    - server: https://kubernetes.default.svc
+      namespace: "!kube-*"
+    - server: https://kubernetes.default.svc
+      namespace: "!argocd"
+  clusterResourceWhitelist:
+    - { group: "", kind: Namespace }
+  namespaceResourceWhitelist:
+    - { group: "", kind: ResourceQuota }
+    - { group: "", kind: LimitRange }
+    - { group: rbac.authorization.k8s.io, kind: RoleBinding }
+    - { group: networking.k8s.io, kind: NetworkPolicy }

@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: team-backend
+  namesapce: argocd
+spec:
+  description: "Backend team Applications"
+  sourceRepos:
+    - "https://github.com/KhachikHarutyunyan/taskapp-backend.git"
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: backend
+  namespaceResourceBlacklist:
+    - { group: "", kind: ResourceQuota }
+    - { group: "", kind: LimitRange }
+    - { group: networking.k8s.io, kind: NetworkPolicy }
+    - { group: rbac.authorization.k8s.io, kind: Role }
+    - { group: rbac.authorization.k8s.io, kind: RoleBinding }
+  roles:
+    - name: developer
+      description: "View and sync team applications"
+      policies:
+        - p, proj:team-backend:developer, applications, get, team-backend/*, allow
+        - p, proj:team-backend:developer, applications, sync, team-backend/*, allow
+      groups:
+        - team-backend

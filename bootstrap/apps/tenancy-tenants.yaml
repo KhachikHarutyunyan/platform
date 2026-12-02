@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: tennants
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "7"
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+  generators:
+    - git:
+        repoURL: "https://github.com/KhachikHarutyunyan/platform.git"
+        revision: main
+        directories:
+          - path: tenancy/overlays/*
+  template:
+    metadata:
+      name: 'tenant-{{.path.basename}}'
+      labels:
+        platform.io/tenant: '{{.path.basename}}'
+    spec:
+      project: tenancy
+      source:
+        repoURL: "https://github.com/KhachikHarutyunyan/platform.git"
+        targetRevision: main
+        path: '{{.path.basename}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{.path.basename}}'
+      syncPolicy:
+        automated: { prune: true, selfHeal: true }
+        syncOptions:
+          - ServerSideApply=true

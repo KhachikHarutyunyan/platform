@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: backend
+labels:
+  - pairs:
+      platform.io/tenant: backend
+    includeSelectors: false
+resources:
+  - ../../base
+components:
+  - ../../components/quota-medium
+  - ../../components/network-baseline
+patches:
+  - target: { kind: RoleBinding, name: tenant-developers }
+    patch: |
+      - op: replace
+        path: /subjects/0/name
+        value: team-backend
